@@ -27,7 +27,13 @@
             <div class="mx-auto max-w-6xl px-4 sm:px-6">
                 <div class="text-center">
                     <h1 class="mt-4 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                        Kisah di Balik <span class="text-yellow-300">Bobayam</span>
+                        Kisah di Balik
+                        <span class="relative inline-block text-yellow-300">
+                            Bobayam
+                            <svg aria-hidden="true" class="absolute -bottom-1.5 left-0 h-3 w-full text-yellow-400" viewBox="0 0 160 14" fill="none" preserveAspectRatio="none">
+                                <path d="M3 10.5C42 3.5 112 2.5 157 9.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                            </svg>
+                        </span>
                     </h1>
                     <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-red-100 sm:text-lg">
                         Dari dapur rumahan hingga camilan favorit ribuan pelanggan - perjalanan Bobayam penuh cinta dan lelehan keju.

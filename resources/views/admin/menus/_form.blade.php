@@ -49,11 +49,19 @@
             </div>
         </div>
 
-        <label class="flex items-center gap-2 text-sm font-semibold">
-            <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $menu->is_active))
-                class="h-4 w-4 rounded border-yellow-400 text-red-600 focus:ring-yellow-400">
-            <span>Tampilkan menu di halaman publik</span>
-        </label>
+        <div class="space-y-2">
+            <label class="flex items-center gap-2 text-sm font-semibold">
+                <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $menu->is_active))
+                    class="h-4 w-4 rounded border-yellow-400 text-red-600 focus:ring-yellow-400">
+                <span>Tampilkan menu di halaman publik</span>
+            </label>
+
+            <label class="flex items-center gap-2 text-sm font-semibold">
+                <input type="checkbox" name="is_out_of_stock" value="1" @checked(old('is_out_of_stock', $menu->is_out_of_stock))
+                    class="h-4 w-4 rounded border-yellow-400 text-red-600 focus:ring-yellow-400">
+                <span>Tandai stok habis (tidak bisa dipesan)</span>
+            </label>
+        </div>
     </div>
 
     <div class="space-y-3">

@@ -48,9 +48,16 @@
                                 <td class="px-5 py-3 font-semibold">{{ $menu->priceLabel() }}</td>
                                 <td class="px-5 py-3 text-red-900/70">{{ $menu->portion ?: '-' }}</td>
                                 <td class="px-5 py-3">
-                                    <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold {{ $menu->is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-700' }}">
-                                        {{ $menu->is_active ? 'Tampil' : 'Disembunyikan' }}
-                                    </span>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold {{ $menu->is_active ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-700' }}">
+                                            {{ $menu->is_active ? 'Tampil' : 'Disembunyikan' }}
+                                        </span>
+                                        @if ($menu->is_out_of_stock)
+                                            <span class="inline-flex rounded-full bg-gray-800 px-2.5 py-1 text-xs font-bold text-white">
+                                                Stok habis
+                                            </span>
+                                        @endif
+                                    </div>
                                 </td>
                                 <td class="px-5 py-3">
                                     <div class="flex items-center justify-end gap-2">

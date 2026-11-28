@@ -16,15 +16,17 @@ class ContactController extends Controller
         'contact_email' => 'Email',
     ];
 
+    public function index(): View
+    {
+        return view('admin.contact.index', [
+            'values' => $this->values(),
+        ]);
+    }
+
     public function edit(): View
     {
-        $values = [];
-        foreach (array_keys(self::FIELDS) as $key) {
-            $values[$key] = Setting::get($key, '');
-        }
-
         return view('admin.contact.edit', [
-            'values' => $values,
+            'values' => $this->values(),
         ]);
     }
 
@@ -44,6 +46,19 @@ class ContactController extends Controller
             Setting::put($key, $validated[$key] ?? null);
         }
 
-        return redirect()->route('admin.contact.edit')->with('status', 'Informasi kontak berhasil diperbarui.');
+        return redirect()->route('admin.contact.index')->with('status', 'Informasi kontak berhasil diperbarui.');
+    }
+
+    /**
+     * @return array<string, string|null>
+     */
+    private function values(): array
+    {
+        $values = [];
+        foreach (array_keys(self::FIELDS) as $key) {
+            $values[$key] = Setting::get($key, '');
+        }
+
+        return $values;
     }
 }

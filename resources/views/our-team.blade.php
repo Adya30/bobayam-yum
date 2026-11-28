@@ -78,15 +78,6 @@
     @endphp
 
     <div class="relative min-h-screen overflow-hidden bg-[#7F1D1D]">
-        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full text-white opacity-[0.05]">
-            <defs>
-                <pattern id="team-grid-lines" width="56" height="56" patternUnits="userSpaceOnUse">
-                    <path d="M56 0H0V56" fill="none" stroke="currentColor" stroke-width="1" />
-                </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#team-grid-lines)" />
-        </svg>
-
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 select-none overflow-hidden text-[#580E0E]">
             @for ($i = 0; $i < 30; $i++)
                 @php

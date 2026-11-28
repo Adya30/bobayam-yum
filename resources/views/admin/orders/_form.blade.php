@@ -34,6 +34,14 @@
     </div>
 
     <div>
+        <label for="cost" class="mb-1.5 block text-sm font-semibold">Modal / HPP (Rp)</label>
+        <input id="cost" name="cost" type="number" min="0" step="500"
+            value="{{ old('cost', $order->cost ?? 0) }}"
+            class="w-full rounded-xl border border-yellow-300 bg-yellow-50/40 px-4 py-2.5 text-sm font-medium outline-none transition focus:border-yellow-500 focus:bg-white focus:ring-2 focus:ring-yellow-300">
+        <p class="mt-1 text-xs text-red-900/60">Dipakai untuk hitung laba di Laporan Laba Rugi.</p>
+    </div>
+
+    <div>
         <label for="status" class="mb-1.5 block text-sm font-semibold">Status</label>
         <select id="status" name="status"
             class="w-full rounded-xl border border-yellow-300 bg-yellow-50/40 px-4 py-2.5 text-sm font-medium outline-none transition focus:border-yellow-500 focus:bg-white focus:ring-2 focus:ring-yellow-300">

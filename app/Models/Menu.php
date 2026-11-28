@@ -15,12 +15,14 @@ class Menu extends Model
         'portion',
         'photo_path',
         'is_active',
+        'is_out_of_stock',
         'sort_order',
     ];
 
     protected $casts = [
         'price' => 'integer',
         'is_active' => 'boolean',
+        'is_out_of_stock' => 'boolean',
         'sort_order' => 'integer',
     ];
 

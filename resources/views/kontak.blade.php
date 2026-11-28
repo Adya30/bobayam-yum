@@ -27,8 +27,12 @@
             <div class="mx-auto max-w-4xl px-4 sm:px-6 text-center">
                 <h1 class="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
                     Kontak
-                    <span class="text-yellow-300">Bobayam</span>
-                    <svg aria-hidden="true" class="inline h-8 w-8 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" /></svg>
+                    <span class="relative inline-block text-yellow-300">
+                        Bobayam
+                        <svg aria-hidden="true" class="absolute -bottom-1.5 left-0 h-3 w-full text-yellow-400" viewBox="0 0 160 14" fill="none" preserveAspectRatio="none">
+                            <path d="M3 10.5C42 3.5 112 2.5 157 9.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+                        </svg>
+                    </span>
                 </h1>
                 <p class="mx-auto mt-4 max-w-xl text-base text-red-100">
                     Ada pertanyaan, ingin order, atau tertarik kerja sama? Jangan ragu untuk menghubungi kami!

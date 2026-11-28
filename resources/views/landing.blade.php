@@ -179,17 +179,24 @@
                             class="group flex flex-col justify-between rounded-3xl border border-yellow-200 bg-white p-5 shadow-lg shadow-black/15 transition duration-200 hover:-translate-y-1 hover:border-yellow-400">
                             <div>
                                 <div class="flex items-center justify-between gap-2">
-                                    @if ($product->badge)
-                                        <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-red-700">
-                                            {{ $product->badge }}
-                                        </span>
-                                    @endif
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        @if ($product->badge)
+                                            <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-red-700">
+                                                {{ $product->badge }}
+                                            </span>
+                                        @endif
+                                        @if ($product->is_out_of_stock)
+                                            <span class="rounded-full bg-gray-800 px-3 py-1 text-xs font-bold text-white">
+                                                Stok Habis
+                                            </span>
+                                        @endif
+                                    </div>
                                     <span class="text-xs font-semibold text-gray-400">{{ $product->portion }}</span>
                                 </div>
 
                                 <div class="my-4 flex h-28 items-center justify-center rounded-2xl bg-yellow-50/70 p-3">
                                     <img src="{{ $product->photoUrl() }}" alt="{{ $product->name }}"
-                                        class="h-18 w-18 rounded-xl {{ $product->photo_path ? 'object-cover' : 'object-contain' }} transition duration-200 group-hover:scale-105">
+                                        class="h-18 w-18 rounded-xl {{ $product->photo_path ? 'object-cover' : 'object-contain' }} transition duration-200 group-hover:scale-105 {{ $product->is_out_of_stock ? 'opacity-40 grayscale' : '' }}">
                                 </div>
 
                                 <h3 class="text-lg font-bold text-gray-900">{{ $product->name }}</h3>
@@ -198,10 +205,16 @@
 
                             <div class="mt-6 flex items-center justify-between border-t border-red-50 pt-4">
                                 <span class="text-lg font-extrabold text-red-600">{{ $product->priceLabel() }}</span>
-                                <a href="#faq"
-                                    class="rounded-full bg-red-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-red-700">
-                                    Info Order
-                                </a>
+                                @if ($product->is_out_of_stock)
+                                    <span class="rounded-full bg-gray-200 px-4 py-2 text-xs font-bold text-gray-500">
+                                        <i class="fa-solid fa-ban mr-1"></i>Stok Habis
+                                    </span>
+                                @else
+                                    <a href="{{ url('/produk') }}"
+                                        class="rounded-full bg-red-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-red-700">
+                                        <i class="fa-solid fa-bag-shopping mr-1"></i>Pesan
+                                    </a>
+                                @endif
                             </div>
                         </article>
                     @endforeach

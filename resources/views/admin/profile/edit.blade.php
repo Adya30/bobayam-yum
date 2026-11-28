@@ -2,10 +2,11 @@
 
 @section('title', 'Edit Profil')
 @section('heading', 'Edit Profil')
+@section('subheading', 'Kelola data akun admin yang dipakai untuk masuk ke panel.')
 
 @section('content')
     <form method="POST" action="{{ route('admin.profile.update') }}"
-        class="max-w-2xl space-y-5 rounded-2xl border border-yellow-200 bg-white p-5 sm:p-6">
+        class="space-y-5 rounded-2xl border border-yellow-200 bg-white p-5 sm:p-6">
         @csrf
         @method('PUT')
 

@@ -59,6 +59,7 @@ class OrderController extends Controller
             'address' => ['nullable', 'string', 'max:255'],
             'items' => ['required', 'string', 'max:1000'],
             'total' => ['required', 'integer', 'min:0'],
+            'cost' => ['nullable', 'integer', 'min:0'],
             'status' => ['required', Rule::in(array_keys(Order::STATUSES))],
             'note' => ['nullable', 'string', 'max:1000'],
         ], [], [
@@ -67,6 +68,7 @@ class OrderController extends Controller
             'address' => 'alamat',
             'items' => 'item pesanan',
             'total' => 'total',
+            'cost' => 'modal',
             'status' => 'status',
             'note' => 'catatan',
         ]);

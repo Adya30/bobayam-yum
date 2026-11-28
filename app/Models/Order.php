@@ -19,12 +19,14 @@ class Order extends Model
         'address',
         'items',
         'total',
+        'cost',
         'status',
         'note',
     ];
 
     protected $casts = [
         'total' => 'integer',
+        'cost' => 'integer',
     ];
 
     public function statusLabel(): string
@@ -35,5 +37,15 @@ class Order extends Model
     public function totalLabel(): string
     {
         return 'Rp ' . number_format($this->total, 0, ',', '.');
+    }
+
+    public function costLabel(): string
+    {
+        return 'Rp ' . number_format($this->cost, 0, ',', '.');
+    }
+
+    public function profit(): int
+    {
+        return $this->total - $this->cost;
     }
 }

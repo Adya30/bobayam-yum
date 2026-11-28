@@ -71,6 +71,7 @@ class MenuController extends Controller
             'description' => ['nullable', 'string', 'max:1000'],
             'portion' => ['nullable', 'string', 'max:60'],
             'is_active' => ['nullable', 'boolean'],
+            'is_out_of_stock' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:999'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:1024'],
         ], [], [
@@ -86,6 +87,7 @@ class MenuController extends Controller
         unset($validated['photo']);
 
         $validated['is_active'] = $request->boolean('is_active');
+        $validated['is_out_of_stock'] = $request->boolean('is_out_of_stock');
         $validated['sort_order'] = (int) ($validated['sort_order'] ?? 0);
 
         return $validated;

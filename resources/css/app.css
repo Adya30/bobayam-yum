@@ -12,3 +12,21 @@
 html {
     scroll-behavior: smooth;
 }
+
+/* Semua tombol dan elemen interaktif memakai kursor pointer. */
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+input[type='button'],
+input[type='submit'],
+input[type='reset'],
+select,
+summary,
+label[for],
+a[href] {
+    cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled='true'] {
+    cursor: not-allowed;
+}

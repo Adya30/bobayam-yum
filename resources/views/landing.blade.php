@@ -123,14 +123,14 @@
                     </p>
 
                     <div class="mt-8 grid gap-4 sm:grid-cols-2">
-                        <div class="rounded-2xl border border-yellow-300/60 bg-white p-4 shadow-md shadow-black/15">
+                        <div class="rounded-2xl border border-yellow-300/60 bg-white p-4 shadow-sm">
                             <h3 class="flex items-center gap-2 font-bold text-red-700">
                                 <i class="fa-solid fa-cookie-bite text-yellow-500"></i>
                                 <span>Bubble Crumb</span>
                             </h3>
                             <p class="mt-1 text-sm text-gray-600">Balutan bubble crumb renyah keemasan yang kriuk tahan lama di setiap gigitan.</p>
                         </div>
-                        <div class="rounded-2xl border border-yellow-300/60 bg-white p-4 shadow-md shadow-black/15">
+                        <div class="rounded-2xl border border-yellow-300/60 bg-white p-4 shadow-sm">
                             <h3 class="flex items-center gap-2 font-bold text-red-700">
                                 <i class="fa-solid fa-cheese text-yellow-500"></i>
                                 <span>Keju Super Lumer</span>
@@ -173,48 +173,59 @@
                     </p>
                 </div>
 
-                <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                @if ($errors->any())
+                    <div class="mt-10 flex items-start gap-3 rounded-2xl border border-yellow-300 bg-yellow-50 px-4 py-3 text-sm font-semibold text-red-900">
+                        <i class="fa-solid fa-circle-info mt-0.5"></i>
+                        <span>{{ $errors->first() }}</span>
+                    </div>
+                @endif
+
+                <div class="mt-10 grid gap-6 sm:grid-cols-2 sm:gap-7 lg:grid-cols-4">
                     @foreach ($products as $product)
                         <article
-                            class="group flex flex-col justify-between rounded-3xl border border-yellow-200 bg-white p-5 shadow-lg shadow-black/15 transition duration-200 hover:-translate-y-1 hover:border-yellow-400">
-                            <div>
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex flex-wrap items-center gap-1.5">
-                                        @if ($product->badge)
-                                            <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-red-700">
-                                                {{ $product->badge }}
-                                            </span>
-                                        @endif
-                                        @if ($product->is_out_of_stock)
-                                            <span class="rounded-full bg-gray-800 px-3 py-1 text-xs font-bold text-white">
-                                                Stok Habis
-                                            </span>
-                                        @endif
-                                    </div>
-                                    <span class="text-xs font-semibold text-gray-400">{{ $product->portion }}</span>
+                            class="group flex h-full flex-col overflow-hidden rounded-3xl border border-yellow-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-yellow-400">
+                            <div class="relative aspect-[4/3] w-full overflow-hidden bg-yellow-50/70 {{ $product->photo_path ? '' : 'p-8' }}">
+                                <img src="{{ $product->photoUrl() }}" alt="{{ $product->name }}" loading="lazy"
+                                    class="h-full w-full {{ $product->photo_path ? 'object-cover' : 'object-contain' }} transition duration-500 group-hover:scale-105 {{ $product->is_out_of_stock ? 'opacity-40 grayscale' : '' }}">
+
+                                <div class="absolute inset-x-0 top-0 flex flex-wrap items-start gap-1.5 p-3">
+                                    @if ($product->badge)
+                                        <span class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-bold text-red-700 shadow-sm">
+                                            {{ $product->badge }}
+                                        </span>
+                                    @endif
+                                    @if ($product->is_out_of_stock)
+                                        <span class="rounded-full bg-gray-800 px-3 py-1 text-xs font-bold text-white shadow-sm">
+                                            Stok Habis
+                                        </span>
+                                    @endif
                                 </div>
 
-                                <div class="my-4 flex h-28 items-center justify-center rounded-2xl bg-yellow-50/70 p-3">
-                                    <img src="{{ $product->photoUrl() }}" alt="{{ $product->name }}"
-                                        class="h-18 w-18 rounded-xl {{ $product->photo_path ? 'object-cover' : 'object-contain' }} transition duration-200 group-hover:scale-105 {{ $product->is_out_of_stock ? 'opacity-40 grayscale' : '' }}">
-                                </div>
-
-                                <h3 class="text-lg font-bold text-gray-900">{{ $product->name }}</h3>
-                                <p class="mt-2 text-sm leading-relaxed text-gray-600">{{ $product->description }}</p>
+                                @if ($product->portion)
+                                    <span class="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-gray-600 shadow-sm backdrop-blur-sm">
+                                        {{ $product->portion }}
+                                    </span>
+                                @endif
                             </div>
 
-                            <div class="mt-6 flex items-center justify-between border-t border-red-50 pt-4">
-                                <span class="text-lg font-extrabold text-red-600">{{ $product->priceLabel() }}</span>
-                                @if ($product->is_out_of_stock)
-                                    <span class="rounded-full bg-gray-200 px-4 py-2 text-xs font-bold text-gray-500">
-                                        <i class="fa-solid fa-ban mr-1"></i>Stok Habis
-                                    </span>
-                                @else
-                                    <a href="{{ url('/produk') }}"
-                                        class="rounded-full bg-red-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-red-700">
-                                        <i class="fa-solid fa-bag-shopping mr-1"></i>Pesan
-                                    </a>
-                                @endif
+                            <div class="flex flex-1 flex-col p-5">
+                                <h3 class="text-lg font-bold leading-snug text-gray-900">{{ $product->name }}</h3>
+                                <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-600">{{ $product->description }}</p>
+
+                                <div class="mt-auto flex items-center justify-between gap-3 border-t border-red-50 pt-4">
+                                    <span class="text-lg font-extrabold text-red-600">{{ $product->priceLabel() }}</span>
+                                    @if ($product->is_out_of_stock)
+                                        <span class="rounded-full bg-gray-200 px-4 py-2 text-xs font-bold text-gray-500">
+                                            <i class="fa-solid fa-ban mr-1"></i>Stok Habis
+                                        </span>
+                                    @else
+                                        <button type="button" data-order-open data-id="{{ $product->id }}" data-name="{{ $product->name }}"
+                                            data-price="{{ $product->price }}" data-portion="{{ $product->portion }}"
+                                            class="rounded-full bg-red-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-red-700">
+                                            <i class="fa-solid fa-bag-shopping mr-1"></i>Pesan
+                                        </button>
+                                    @endif
+                                </div>
                             </div>
                         </article>
                     @endforeach
@@ -251,7 +262,7 @@
 
                 <div class="mt-10 grid gap-6 md:grid-cols-3">
                     @foreach ($testimonials as $item)
-                        <blockquote class="flex flex-col justify-between rounded-3xl border border-yellow-200 bg-white p-6 shadow-lg shadow-black/15">
+                        <blockquote class="flex h-full flex-col justify-between rounded-3xl border border-yellow-200 bg-white p-6 shadow-sm">
                             <div>
                                 <div class="flex gap-1 text-yellow-400" aria-label="Rating {{ $item->rating }} dari 5">
                                     @for ($i = 0; $i < $item->rating; $i++)
@@ -318,7 +329,7 @@
 
                 <div class="mt-10 space-y-4">
                     @foreach ($faqs as $index => $faq)
-                        <div class="faq-card overflow-hidden rounded-2xl border border-yellow-200 bg-white shadow-lg shadow-black/15 transition hover:border-yellow-400">
+                        <div class="faq-card overflow-hidden rounded-2xl border border-yellow-200 bg-white shadow-sm transition hover:border-yellow-400">
                             <button type="button"
                                 class="faq-toggle flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-bold text-gray-900 focus:outline-none"
                                 aria-expanded="{{ $index === 0 ? 'true' : 'false' }}">
@@ -335,6 +346,8 @@
                 </div>
             </div>
         </section>
+
+        @include('partials.order-modal')
     </div>
 @endsection
 

@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Menu;
+use App\Support\Media;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class MenuController extends Controller
@@ -45,8 +45,10 @@ class MenuController extends Controller
         $validated = $this->validated($request);
 
         if ($request->hasFile('photo')) {
-            $this->deletePhoto($menu);
+            // Simpan foto baru dulu, baru hapus objek lama agar foto tidak hilang
+            // bila unggahan gagal.
             $validated['photo_path'] = $this->storePhoto($request);
+            $this->deletePhoto($menu);
         }
 
         $menu->update($validated);
@@ -99,13 +101,11 @@ class MenuController extends Controller
             return null;
         }
 
-        return $request->file('photo')->store('menus', 'public');
+        return Media::put($request->file('photo'), 'menus');
     }
 
     private function deletePhoto(Menu $menu): void
     {
-        if ($menu->photo_path) {
-            Storage::disk('public')->delete($menu->photo_path);
-        }
+        Media::delete($menu->photo_path);
     }
 }

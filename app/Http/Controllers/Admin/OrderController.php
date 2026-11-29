@@ -14,7 +14,7 @@ class OrderController extends Controller
     public function index(): View
     {
         return view('admin.orders.index', [
-            'orders' => Order::latest()->get(),
+            'orders' => Order::latest()->paginate(25),
         ]);
     }
 
@@ -53,7 +53,7 @@ class OrderController extends Controller
 
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $validated = $request->validate([
             'customer_name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'max:30'],
             'address' => ['nullable', 'string', 'max:255'],
@@ -72,5 +72,9 @@ class OrderController extends Controller
             'status' => 'status',
             'note' => 'catatan',
         ]);
+
+        $validated['cost'] = (int) ($validated['cost'] ?? 0);
+
+        return $validated;
     }
 }

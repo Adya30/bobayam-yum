@@ -122,10 +122,7 @@
             $deliveryFee = (int) \App\Models\Setting::get('delivery_fee', '5000');
             $deliveryFeeLabel = 'Rp ' . number_format($deliveryFee, 0, ',', '.');
 
-            $qrisPath = \App\Models\Setting::get('payment_qris_path');
-            $qrisUrl = $qrisPath && \Illuminate\Support\Facades\Storage::disk('public')->exists($qrisPath)
-                ? \Illuminate\Support\Facades\Storage::disk('public')->url($qrisPath)
-                : null;
+            $qrisUrl = \App\Support\Media::url(\App\Models\Setting::get('payment_qris_path'));
 
             $bankName = \App\Models\Setting::get('bank_name');
             $bankAccountNumber = \App\Models\Setting::get('bank_account_number');

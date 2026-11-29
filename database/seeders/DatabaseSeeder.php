@@ -9,18 +9,21 @@ use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@bobayam.id'],
-            [
-                'name' => 'Admin Bobayam',
-                'password' => Hash::make('password'),
-            ],
-        );
+        if (! app()->isProduction()) {
+            User::firstOrCreate(
+                ['email' => 'admin@bobayam.id'],
+                [
+                    'name' => 'Admin Bobayam',
+                    'password' => Hash::make((string) env('SEED_ADMIN_PASSWORD', Str::random(24))),
+                ],
+            );
+        }
 
         $menus = [
             [

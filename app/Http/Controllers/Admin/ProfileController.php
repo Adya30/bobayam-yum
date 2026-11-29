@@ -40,13 +40,17 @@ class ProfileController extends Controller
             'current_password' => 'password saat ini',
         ]);
 
-        if (! empty($validated['password'])) {
+        $emailChanged = strcasecmp($validated['email'], $user->email) !== 0;
+
+        if (! empty($validated['password']) || $emailChanged) {
             if (! Hash::check((string) $request->input('current_password'), $user->password)) {
                 return back()
                     ->withErrors(['current_password' => 'Password saat ini tidak sesuai.'])
-                    ->withInput();
+                    ->withInput($request->except('password', 'password_confirmation', 'current_password'));
             }
+        }
 
+        if (! empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
         }
 

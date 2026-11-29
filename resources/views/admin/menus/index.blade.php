@@ -66,7 +66,8 @@
                                             <i class="fa-solid fa-pen"></i> Edit
                                         </a>
                                         <form method="POST" action="{{ route('admin.menus.destroy', $menu) }}"
-                                            onsubmit="return confirm('Hapus menu {{ $menu->name }}?')">
+                                            data-confirm="Hapus menu {{ $menu->name }}?"
+                                            onsubmit="return confirm(this.dataset.confirm)">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"

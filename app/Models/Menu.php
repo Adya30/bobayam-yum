@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\Media;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class Menu extends Model
 {
@@ -28,11 +28,7 @@ class Menu extends Model
 
     public function photoUrl(): string
     {
-        if ($this->photo_path && Storage::disk('public')->exists($this->photo_path)) {
-            return Storage::disk('public')->url($this->photo_path);
-        }
-
-        return asset('logo.svg');
+        return Media::url($this->photo_path) ?? asset('logo.svg');
     }
 
     public function priceLabel(): string

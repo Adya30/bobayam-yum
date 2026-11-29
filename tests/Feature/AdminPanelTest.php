@@ -216,3 +216,94 @@ it('bisa mereset password lewat tautan token', function () {
 
     expect(Hash::check('passwordbaru', $user->fresh()->password))->toBeTrue();
 });
+
+it('mencegah stored xss pada konfirmasi hapus pesanan admin', function () {
+    $user = User::factory()->create();
+    Order::create([
+        'customer_name' => "');alert(1);//",
+        'phone' => '081234567890',
+        'items' => 'Bobayam x1',
+        'total' => 18000,
+        'cost' => 0,
+        'status' => 'baru',
+    ]);
+
+    $this->actingAs($user)
+        ->get('/admin/orders')
+        ->assertOk()
+        ->assertSee('data-confirm="Hapus pesanan dari &#039;);alert(1);//?"', false)
+        ->assertSee('onsubmit="return confirm(this.dataset.confirm)"', false);
+});
+
+it('mewajibkan current_password saat mengubah email admin', function () {
+    $user = User::factory()->create(['email' => 'lama@bobayam.id', 'password' => 'password123']);
+
+    $this->actingAs($user)
+        ->put('/admin/profile', [
+            'name' => $user->name,
+            'email' => 'baru@bobayam.id',
+        ])
+        ->assertSessionHasErrors('current_password');
+
+    expect($user->fresh()->email)->toBe('lama@bobayam.id');
+});
+
+it('membatasi percobaan login gagal dengan rate limiter', function () {
+    $user = User::factory()->create(['password' => 'rahasia123']);
+
+    for ($i = 0; $i < 5; $i++) {
+        $this->post('/login', [
+            'email' => $user->email,
+            'password' => 'salah',
+        ])->assertSessionHasErrors('email');
+    }
+
+    $this->post('/login', [
+        'email' => $user->email,
+        'password' => 'rahasia123',
+    ])->assertSessionHasErrors('email');
+
+    $this->assertGuest();
+});
+
+it('mengembalikan pesan seragam pada forgot-password untuk mencegah enumerasi email', function () {
+    Notification::fake();
+
+    $this->post('/forgot-password', ['email' => 'tidakada@bobayam.id'])
+        ->assertSessionHasNoErrors()
+        ->assertSessionHas('status');
+});
+
+it('merotasi remember_token saat reset password', function () {
+    $user = User::factory()->create(['password' => 'passwordlama', 'remember_token' => 'token-lama']);
+    $token = Password::createToken($user);
+
+    $this->post('/reset-password', [
+        'token' => $token,
+        'email' => $user->email,
+        'password' => 'passwordbaru',
+        'password_confirmation' => 'passwordbaru',
+    ])->assertRedirect('/login');
+
+    expect($user->fresh()->remember_token)->not->toBe('token-lama');
+});
+
+it('mengisi cost 0 secara default saat admin membuat pesanan dengan cost kosong', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post('/admin/orders', [
+            'customer_name' => 'Budi',
+            'phone' => '081234567890',
+            'items' => 'Bobayam Original x1',
+            'total' => 18000,
+            'cost' => '',
+            'status' => 'baru',
+        ])
+        ->assertRedirect('/admin/orders');
+
+    $this->assertDatabaseHas('orders', [
+        'customer_name' => 'Budi',
+        'cost' => 0,
+    ]);
+});

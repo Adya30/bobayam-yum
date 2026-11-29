@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Support\Media;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class PaymentController extends Controller
@@ -42,12 +42,12 @@ class PaymentController extends Controller
 
         if ($request->hasFile('qris')) {
             $previous = Setting::get('payment_qris_path');
+            $path = Media::put($request->file('qris'), self::QRIS_FOLDER);
 
-            if ($previous) {
-                Storage::disk('public')->delete($previous);
-            }
+            // Hapus gambar QRIS lama di object storage setelah yang baru tersimpan.
+            Media::delete($previous);
 
-            Setting::put('payment_qris_path', $request->file('qris')->store(self::QRIS_FOLDER, 'public'));
+            Setting::put('payment_qris_path', $path);
         }
 
         return redirect()->route('admin.payment.edit')->with('status', 'Pengaturan pembayaran berhasil diperbarui.');
@@ -59,14 +59,13 @@ class PaymentController extends Controller
     private function values(): array
     {
         $qrisPath = Setting::get('payment_qris_path');
-        $hasQris = $qrisPath && Storage::disk('public')->exists($qrisPath);
 
         return [
             'delivery_fee' => (int) Setting::get('delivery_fee', '5000'),
             'bank_name' => Setting::get('bank_name', ''),
             'bank_account_number' => Setting::get('bank_account_number', ''),
             'bank_account_name' => Setting::get('bank_account_name', ''),
-            'qris_url' => $hasQris ? Storage::disk('public')->url($qrisPath) : null,
+            'qris_url' => Media::url($qrisPath),
         ];
     }
 }

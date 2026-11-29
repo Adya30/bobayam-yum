@@ -56,7 +56,8 @@
                                             <i class="fa-solid fa-pen"></i> Edit
                                         </a>
                                         <form method="POST" action="{{ route('admin.testimonials.destroy', $testimonial) }}"
-                                            onsubmit="return confirm('Hapus testimoni dari {{ $testimonial->name }}?')">
+                                            data-confirm="Hapus testimoni dari {{ $testimonial->name }}?"
+                                            onsubmit="return confirm(this.dataset.confirm)">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"

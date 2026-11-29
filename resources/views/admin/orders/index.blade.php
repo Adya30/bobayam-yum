@@ -58,7 +58,8 @@
                                             <i class="fa-solid fa-pen"></i> Edit
                                         </a>
                                         <form method="POST" action="{{ route('admin.orders.destroy', $order) }}"
-                                            onsubmit="return confirm('Hapus pesanan dari {{ $order->customer_name }}?')">
+                                            data-confirm="Hapus pesanan dari {{ $order->customer_name }}?"
+                                            onsubmit="return confirm(this.dataset.confirm)">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit"
@@ -73,6 +74,12 @@
                     </tbody>
                 </table>
             </div>
+
+            @if ($orders->hasPages())
+                <div class="border-t border-yellow-100 px-5 py-4">
+                    {{ $orders->links() }}
+                </div>
+            @endif
         @endif
     </div>
 @endsection

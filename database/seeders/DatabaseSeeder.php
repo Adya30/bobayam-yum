@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
                 ['email' => 'admin@bobayam.id'],
                 [
                     'name' => 'Admin Bobayam',
-                    'password' => Hash::make('password'),
+                    'password' => Hash::make((string) env('SEED_ADMIN_PASSWORD', Str::random(24))),
                 ],
             );
         }
